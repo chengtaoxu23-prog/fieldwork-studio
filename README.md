@@ -1,35 +1,34 @@
 # Fieldwork Studio
 
-[![Fieldwork Studio · 30 秒工作台走查](media/portfolio-walkthrough.gif)](media/portfolio-walkthrough.mp4)
+[![Fieldwork Studio · 30-second walkthrough](media/portfolio-walkthrough.gif)](media/portfolio-walkthrough.mp4)
 
-[打开在线工作台](https://fieldwork-studio-app.vercel.app/) · [下载 30 秒录屏](media/portfolio-walkthrough.mp4)
+[Open the live workbench](https://fieldwork-studio-app.vercel.app/) · [Download the 30-second recording](media/portfolio-walkthrough.mp4)
 
-## 项目定位
+**Trace every judgment back to the original words.**
 
-Fieldwork Studio 是一个**以访谈原文为锚点的研究校准工作台**。它处理从多市场访谈到产品决策之间最容易出错的一步：模型把表面相似的反馈归为同一原因，而访谈原文指向不同的采购门槛。研究人员可以逐条核查、重分主题、保留反证，并把人工纠偏沉淀成可追溯的评估样本。
+Fieldwork Studio is a research calibration workbench anchored in interview transcripts. The most error-prone step between multi-market interviews and product decisions is a model grouping surface-similar feedback under one cause, while the transcripts point to entirely different buying thresholds. This workbench lets researchers verify AI first-pass judgments line by line, reassign themes, keep counter-evidence visible, and turn every human correction into a traceable evaluation sample.
 
-## 工作台与功能
+## What it does
 
-| 模块 | 可操作能力 |
+| Module | Capability |
 |---|---|
-| Source Transcripts | 浏览中国、新加坡和美国访谈样例，按受访者切换双语原文，查看市场、角色、团队规模、采购阶段与金额上下文。引用和交付物中的时间戳可跳回原段落。环境支持时可使用朗读和音频位置控件。 |
-| Research Board | 按市场过滤证据，在主题卡和跨市场矩阵间切换。主题卡区分支持证据和反例，含引用定位、主题名称编辑与证据血缘入口。 |
-| 人工复核与重归因 | 逐条核验 AI 初判，使用证据卡操作或拖放调整主题归属。支持创建主题、选择证据和记录人工校准结果，保留初判、人工修订和对应引文。 |
-| Evidence Matrix | 按主题和受访者核对证据覆盖，区分支持片段、反例和缺失证据。矩阵单元格可回到相关引用与原文。 |
-| Product & Anti-Roadmap | 从初始判断切换到校准后的产品决策与暂缓事项，对照归因变化、按样例计算的金额语境和证据覆盖。用反例识别应该暂缓的策略。 |
-| Sales Battlecard | 把经过校准的客户异议转成销售话术与下一步动作，保留可追溯的访谈出处。可检查交接载荷，并通过审阅发往 GTM 的交接载荷。 |
-| AI Eval 与审计 | 人工纠偏记录可查看、复制或导出为 JSONL。评估用例把模型判断与人工标签绑定到原文片段，便于后续复盘和回归检查。工作区还提供审计视图和 Agent Trace。 |
-| 工作区操作 | 支持全局搜索、快捷键和引导，记录证据覆盖、冲突与置信度变化。校准状态保存在当前浏览器，可恢复样例基线。 |
+| Source Transcripts | Bilingual transcripts from China, Singapore, and the US, switchable by respondent, with market, role, team size, buying stage, and deal context on one screen. Every citation jumps to its timestamp in the original passage. |
+| Research Board | Theme cards and a cross-market matrix in two views. Supporting evidence and counter-examples stay separate, themes are editable, and evidence lineage expands in one click. |
+| Human Review & Re-attribution | Verify AI first-pass judgments one by one, drag evidence between themes. First pass, human revision, and the supporting quote sit side by side, so every correction leaves a trail. |
+| Evidence Matrix | Theme × respondent coverage at a glance: supporting fragments, counter-examples, and missing evidence, each cell linked back to the transcript. |
+| Product & Anti-Roadmap | Product decisions before and after calibration, side by side. When attribution changes, the Anti-Roadmap shows which strategies to push and which to kill. |
+| Sales Battlecard | Calibrated customer objections become sales talk tracks and next actions, each line carrying its interview source. Handoff payloads are reviewable and sendable. |
+| AI Eval & Audit | Human corrections export as a JSONL evaluation set, model judgments bound to human labels and transcript fragments. Audit view and Agent Trace cover the full run. |
+| Workspace | Global search, shortcuts, guided tour. Evidence coverage, conflicts, and confidence changes are recorded live; state persists in the browser and resets on demand. |
 
-## 一条完整的校准路径
+## One complete calibration path
 
-以新加坡案例为例，从「价格敏感」主题卡点击 **P02 · 02:44**。原文显示预算措辞背后是合规与法务审批约束。把这条信号重归因后，对照更新后的主题卡和 Anti-Roadmap，检查降价建议是否仍有足够的证据。最后查看 Sales Battlecard 和 AI Eval JSONL，确认修订结果可定位、可复核、可导出。
-
-工作台内置跨市场访谈与证据校准案例。录屏展示了从原文定位、证据重归因到评估导出的操作流程。
-
+Singapore case, "price sensitive" theme card, click **P02 · 02:44**. The transcript shows budget language masking compliance and legal-approval constraints, not price. Re-attribute the signal, then check the theme card and Anti-Roadmap: how much evidence is left for a discount? Finish in the Sales Battlecard and the AI Eval JSONL, where every revision is locatable, reviewable, and exportable.
 
 ## Public Community Benchmark
 
-从 **Eval Benchmark** 打开 **r/Notion 2026 AI Credits Backlash**。12 条输入来自任务附带的评估资料，每条并排呈现原引文、V1 失败、V2 参考答案、证据片段和人工结论。
+**r/Notion 2026 AI Credits Backlash**: 12 real community complaints dissected line by line, original quote, V1 failure, V2 answer, evidence fragment, and human verdict side by side. Three guardrails toggle independently; pass rate, attribution hallucination rate, and failure classes recalculate live. All guardrails on: **11/12 pass (91.7%)**, 1 routed to human review. **Export Eval JSONL** downloads the full evaluation set.
 
-三组护栏可单独打开，通过率、归因幻觉率、失败分类和人工复核数会即时重新计算。指标基于本组参考答案的逐条回放，全部启用时为 **11/12 通过（91.7%）和 1 条待人工复核**。关闭时按 12 条给定 V1 失败记录计分。**Export Eval JSONL** 导出完整评估集。
+## Next
+
+Real transcript import and multi-user calibration, turning a single-researcher workbench into a research team's evidence hub: interviews in, judgments out, every judgment traceable to the original words.
